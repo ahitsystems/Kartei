@@ -546,7 +546,7 @@ Set it up (example host `kartei.corp.example.com`, domain `CORP.EXAMPLE.COM`):
    ```
    `setspn -Q HTTP/kartei.corp.example.com` must list exactly one account. Running `ktpass` again makes the previous keytab invalid.
 4. **Kartei:** under *Single sign-on* upload `kartei.keytab`, switch on *Sign in domain computers automatically*, save. LDAP must be set up. The keytab is stored encrypted; whoever has the file can sign in to Kartei as anyone in the domain, so delete the copy afterwards. *Remove keytab* deletes the stored one (and switches the sign-in off).
-5. **Browsers** (group policy): Edge and Chrome send tickets to sites in the *Local intranet* zone (*Site to Zone Assignment List*, value `1`) or listed in *AuthServerAllowlist*. Firefox: `network.negotiate-auth.trusted-uris` (policy *Authentication → SPNEGO*).
+5. **Browsers** (group policy): for Edge and Chrome, the policy *AuthServerAllowlist* with the host name, e.g. `kartei.corp.example.com` (Edge: *Administrative Templates → Microsoft Edge → HTTP authentication*). The *Local intranet* zone alone isn't always enough: in a test with Edge on Windows 11, a sign-in dialog appeared despite the zone entry. Firefox: `network.negotiate-auth.trusted-uris` (policy *Authentication → SPNEGO*).
 
 The clocks of the Kartei host and the domain controllers may differ by 5 minutes at most. The reverse proxy must pass the `Authorization` header (see [Reverse proxy](#reverse-proxy)). The audit log shows these sign-ins as *Windows sign-in (Kerberos)*, refusals with their reason (e.g. *NTLM instead of Kerberos*: the computer got no ticket, usually because it isn't in the domain or the address doesn't match the service name).
 
