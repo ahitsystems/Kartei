@@ -4,6 +4,17 @@ All notable changes to Kartei are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [0.11.0-beta] – 2026-11-29
+
+New in this release:
+- **Windows sign-in (Kerberos):** browsers on domain computers sign in without a password. It is off until you turn it on.
+
+Upgrading: change `KARTEI_IMAGE` (and `RELAY_IMAGE`, if set) in `.env` to `ghcr.io/ahitsystems/kartei:0.11.0-beta` (and `ghcr.io/ahitsystems/kartei-relay:0.11.0-beta`), then pull the new images. Migration 0023 adds the Kerberos settings and each LDAP user's `sAMAccountName`. Kartei records the name at the next user import or password sign-in. To use Windows sign-in right away, click *Settings → LDAP / AD → Save & import users now* once. Setup steps are in the admin manual, section *Windows sign-in (Kerberos)*. For Edge and Chrome, set the *AuthServerAllowlist* policy.
+
+### Added
+
+- **Windows sign-in (Kerberos):** browsers on domain computers sign in to Kartei without a password. Set up under Settings → Single sign-on with the keytab of a service account; users come from LDAP as before, whatever the sign-in filter uses (sAMAccountName, UPN or mail). Two-factor sign-in still asks for the code.
+
 ## [0.10.1-beta] – 2026-11-28
 
 New in this release:
