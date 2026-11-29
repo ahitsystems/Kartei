@@ -20,6 +20,8 @@
   let code = $state('')
 
   /** auto: the try when the page opens; a browser without a ticket just stays here, so its failure shows nothing */
+  // the automatic try is decided before the first paint: domain computers then never see the form flash up
+  let trying = $state(store.kerberos && !ssoError && !ssoCode && sessionStorage.getItem('kartei-auto-sso') !== 'off')
   async function kerberos(auto = false) {
     busy = true
     error = ''
@@ -30,10 +32,11 @@
       else if (!auto) error = err instanceof ApiError ? terr(err.code) : t('err.generic')
     } finally {
       busy = false
+      trying = false
     }
   }
   onMount(() => {
-    if (store.kerberos && !ssoError && !ssoCode && sessionStorage.getItem('kartei-auto-sso') !== 'off') kerberos(true)
+    if (trying) kerberos(true)
   })
 
   async function submit(e: SubmitEvent) {
@@ -63,7 +66,9 @@
       <!-- the server is unreachable and there is no recent offline copy: signing in can't work right now -->
       <p class="offline" role="status">{t('login.offline')}</p>
     {/if}
-    {#if needCode}
+    {#if trying}
+      <p class="muted" role="status">{t('kerberos.trying')}</p>
+    {:else if needCode}
       <p class="muted">{t('totp.login_hint')}</p>
       <label class="label" for="c">{t('totp.code')}</label>
       <!-- svelte-ignore a11y_autofocus -->
@@ -80,13 +85,13 @@
       {#if error}<div class="error-text" role="alert">{error}</div>{/if}
       <button class="btn primary" disabled={busy || !username || !password}>{t('login.submit')}</button>
     {/if}
-    {#if (store.sso || store.kerberos) && !needCode}
+    {#if (store.sso || store.kerberos) && !needCode && !trying}
       <div class="or"><span>{t('sso.or')}</span></div>
     {/if}
-    {#if store.kerberos && !needCode}
+    {#if store.kerberos && !needCode && !trying}
       <button type="button" class="btn sso" disabled={busy} onclick={() => kerberos()}><MonitorCheck size={16} />{t('kerberos.button')}</button>
     {/if}
-    {#if store.sso && !needCode}
+    {#if store.sso && !needCode && !trying}
       <a class="btn sso" href="/api/oidc/start"><KeyRound size={16} />{store.ssoLabel || t('sso.button')}</a>
     {/if}
     <div class="langs">

@@ -1334,6 +1334,7 @@ export default {
   'err.kerberos_realm': "This account belongs to another domain",
   'err.kerberos_challenge': "This browser did not sign in with Windows (not a domain computer, or Kartei is not in its intranet zone)",
   'err.kerberos_incomplete': "For this, upload a keytab and set up LDAP (the users come from the directory)",
+  'kerberos.trying': "Signing in with your Windows account …",
   'kerberos.button': "Sign in with your Windows account",
   'kerberos.title': "Windows sign-in (Kerberos)",
   'kerberos.enabled': "Sign in domain computers automatically",

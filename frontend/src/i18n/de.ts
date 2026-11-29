@@ -1334,6 +1334,7 @@ export default {
   'err.kerberos_realm': "Dieses Konto gehört zu einer anderen Domäne",
   'err.kerberos_challenge': "Dieser Browser hat sich nicht mit Windows angemeldet (kein Domänen-Computer, oder Kartei steht nicht in seiner Intranet-Zone)",
   'err.kerberos_incomplete': "Dafür eine Keytab hochladen und LDAP einrichten (die Benutzer kommen aus dem Verzeichnis)",
+  'kerberos.trying': "Anmeldung mit Windows-Konto …",
   'kerberos.button': "Mit Windows-Konto anmelden",
   'kerberos.title': "Windows-Anmeldung (Kerberos)",
   'kerberos.enabled': "Domänen-Computer automatisch anmelden",
