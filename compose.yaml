@@ -1,7 +1,7 @@
 name: kartei  # project name: containers and volumes are kartei-*, whatever the folder is called
 services:
   db:
-    image: postgres:18
+    image: postgres:19
     restart: unless-stopped
     environment:
       POSTGRES_DB: kartei
